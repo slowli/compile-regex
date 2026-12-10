@@ -8,7 +8,7 @@ on:
 
 env:
   # Minimum supported Rust version.
-  msrv: 1.85.0
+  msrv: 1.87.0
   # Nightly Rust necessary for building docs.
   nightly: nightly-2026-11-04
 

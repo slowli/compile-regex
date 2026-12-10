@@ -363,8 +363,7 @@ impl<'a, const CAP: usize> ParseState<'a, CAP> {
                     }
                 }
                 self.pos = next_pos;
-            } else if ch.is_ascii_whitespace() {
-                // TODO: support non-ASCII whitespace? `char::is_whitespace` is const only since Rust 1.87
+            } else if ch.is_whitespace() {
                 self.pos = next_pos;
             } else if ch == '#' {
                 is_in_comment = true;
@@ -413,8 +412,7 @@ impl<'a, const CAP: usize> ParseState<'a, CAP> {
                     is_in_comment = false;
                 }
                 pos = next_pos;
-            } else if self.ignore_whitespace && ch.is_ascii_whitespace() {
-                // TODO: support non-ASCII whitespace? `char::is_whitespace` is const only since Rust 1.87
+            } else if self.ignore_whitespace && ch.is_whitespace() {
                 pos = next_pos;
             } else if self.ignore_whitespace && ch == '#' {
                 is_in_comment = true;
