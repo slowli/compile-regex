@@ -133,6 +133,9 @@ impl<const CAP: usize> ParseState<'_, CAP> {
         while self.pos < self.regex_bytes.len() && self.regex_bytes[self.pos] != b'>' {
             let ch = self.regex_bytes[self.pos];
             if ch > 0x7f {
+                // Advance the cursor to the char to get the correct error span. Since `self.error(..)`
+                // moves the end position to a char boundary, it's enough to move it by 1 here.
+                self.pos += 1;
                 return Err(self.error(start_pos, ErrorKind::NonAsciiCaptureName));
             }
 

@@ -318,7 +318,12 @@ fn parsing_group() {
     let mut state = ParseState::new("(?<д>)", &RegexOptions::DEFAULT);
     let err = state.step().unwrap_err();
     assert_matches!(err.kind(), ErrorKind::NonAsciiCaptureName);
-    assert_eq!(err.pos(), 3..3); // FIXME: span the char
+    assert_eq!(err.pos(), 3..5);
+
+    let mut state = ParseState::new("(?<OдO>)", &RegexOptions::DEFAULT);
+    let err = state.step().unwrap_err();
+    assert_matches!(err.kind(), ErrorKind::NonAsciiCaptureName);
+    assert_eq!(err.pos(), 3..6);
 
     let mut state = ParseState::new("(?<name", &RegexOptions::DEFAULT);
     let err = state.step().unwrap_err();
